@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pediatric Drug Dosage Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏥 AI Pediatric Drug Dosage Assistant</h1>
+
+    <hr>
+
+    <p><strong>Patient Name:</strong> {{ name }}</p>
+
+    <p><strong>Age:</strong> {{ age }} Years</p>
+
+    <p><strong>Age Group:</strong> {{ age_group }}</p>
+
+    <p><strong>Weight:</strong> {{ weight }} kg</p>
+
+    <p><strong>Medicine:</strong> {{ drug }}</p>
+
+    <hr>
+
+    <h2>💊 Recommended Dose: {{ dose }} mg</h2>
+
+    <p><strong>Status:</strong> {{ warning }}</p>
+
+    <hr>
+
+    <h3>Doctor Recommendation</h3>
+
+    <p>{{ recommendation }}</p>
+
+    <hr>
+
+    <h3>🤖 AI Recommendation</h3>
+
+    <p>{{ ai_text }}</p>
+
+    <hr>
+
+    <p>
+        ⚠ <b>Educational Purpose Only</b><br>
+        This application is intended only for educational purposes.
+        Always consult a qualified healthcare professional before taking any medication.
+    </p>
+
+    <br>
+
+    <button onclick="window.print()">
+        🖨 Print Report
+    </button>
+
+    <br><br>
+
+    <a href="/">
+        <button>
+            Calculate Again
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

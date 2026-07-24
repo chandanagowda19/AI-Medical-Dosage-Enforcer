@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pediatric Drug Dosage Calculator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏥 AI Pediatric Drug Dosage Calculator</h1>
+
+    <form action="/calculate" method="POST">
+
+        <label>Patient Name</label>
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter patient name"
+            required
+        >
+
+        <label>Age (Years)</label>
+        <input
+            type="number"
+            name="age"
+            placeholder="Enter age"
+            min="0"
+            required
+        >
+
+        <label>Weight (kg)</label>
+        <input
+            type="number"
+            name="weight"
+            step="0.1"
+            placeholder="Enter weight"
+            min="0.1"
+            required
+        >
+
+        <label>Search Medicine</label>
+        <input
+            type="text"
+            id="search"
+            placeholder="Type medicine name..."
+            onkeyup="filterMedicine()"
+        >
+
+        <label>Select Medicine</label>
+
+        <select name="drug" id="drug" required>
+
+            {% for drug in drugs %}
+            <option value="{{ drug }}">
+                {{ drug }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Calculate Dose
+        </button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
